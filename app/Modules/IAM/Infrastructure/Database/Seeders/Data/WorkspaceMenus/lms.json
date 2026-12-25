@@ -1,0 +1,15 @@
+[
+  {
+    "id": "new-lms",
+    "label": "LMS",
+    "icon": "pi pi-book",
+    "children": [
+      { "id": "new-lms-dashboard", "label": "Dashboard", "href": "/new-lms", "icon": "pi pi-home", "permission": "lms.instructor.dashboard" },
+      { "id": "new-lms-classes", "label": "Kelas Saya", "href": "/new-lms/classes", "icon": "pi pi-book", "permission": "lms.instructor.dashboard" },
+      { "id": "new-lms-grading", "label": "Perlu Dinilai", "href": "/new-lms/grading", "icon": "pi pi-check-square", "permission": "lms.instructor.grading_queue" },
+      { "id": "new-lms-calendar", "label": "Kalender", "href": "/new-lms/calendar", "icon": "pi pi-calendar", "permission": "lms.instructor.dashboard" },
+      { "id": "new-lms-content", "label": "Materi", "href": "/new-lms/content-library", "icon": "pi pi-folder-open", "permission": "lms.learning.course_content.index" },
+      { "id": "new-lms-questions", "label": "Bank Soal", "href": "/new-lms/question-bank", "icon": "pi pi-list-check", "permission": "lms.assessment.question.index" }
+    ]
+  }
+]

@@ -1,0 +1,3679 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Superapps Kampus API - Chat",
+        "version": "1.0.0",
+        "description": "Generated OpenAPI documentation for Superapps Kampus modular backend."
+    },
+    "servers": [
+        {
+            "url": "http://localhost",
+            "description": "local"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Chat",
+            "description": "Chat module endpoints"
+        }
+    ],
+    "paths": {
+        "/api/chat/attachments": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_attachments_store",
+                "summary": "Store",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Resource created successfully."
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/AttachmentResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\AttachmentController",
+                "x-action": "store",
+                "x-route-name": "chat.attachments.store",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UploadChatAttachmentRequest"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/chat/attachments/{attachmentId}": {
+            "delete": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_delete_api_chat_attachments_attachmentId_destroy",
+                "summary": "Destroy",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "attachmentId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\AttachmentController",
+                "x-action": "destroy",
+                "x-route-name": "chat.attachments.destroy",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/attachments/{attachmentId}/download": {
+            "get": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_get_api_chat_attachments_attachmentId_download_download",
+                "summary": "Download",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "attachmentId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\AttachmentController",
+                "x-action": "download",
+                "x-route-name": "chat.attachments.download",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/attachments/{attachmentId}/preview": {
+            "get": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_get_api_chat_attachments_attachmentId_preview_preview",
+                "summary": "Preview",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "attachmentId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\AttachmentController",
+                "x-action": "preview",
+                "x-route-name": "chat.attachments.preview",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/conversations/{conversationId}": {
+            "get": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_get_api_chat_conversations_conversationId_show",
+                "summary": "Show",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ConversationResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\ConversationController",
+                "x-action": "show",
+                "x-route-name": "chat.conversations.show",
+                "x-permission": "chat.conversations.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/conversations/{conversationId}/messages": {
+            "get": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_get_api_chat_conversations_conversationId_messages_messages",
+                "summary": "Messages",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/MessageResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\ConversationController",
+                "x-action": "messages",
+                "x-route-name": "chat.conversations.messages.index",
+                "x-permission": "chat.conversations.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_conversations_conversationId_messages_store",
+                "summary": "Store",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Resource created successfully."
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/MessageResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\MessageController",
+                "x-action": "store",
+                "x-route-name": "chat.conversations.messages.store",
+                "x-permission": "chat.messages.send",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SendChatMessageRequest"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/chat/conversations/{conversationId}/participants": {
+            "get": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_get_api_chat_conversations_conversationId_participants_participants",
+                "summary": "Participants",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ParticipantResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\ConversationController",
+                "x-action": "participants",
+                "x-route-name": "chat.conversations.participants.index",
+                "x-permission": "chat.conversations.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/conversations/{conversationId}/read": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_conversations_conversationId_read_read",
+                "summary": "Read",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ReadCursorResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\ConversationController",
+                "x-action": "read",
+                "x-route-name": "chat.conversations.read",
+                "x-permission": "chat.conversations.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MarkChatReadRequest"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/chat/conversations/{conversationId}/sync": {
+            "get": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_get_api_chat_conversations_conversationId_sync_sync",
+                "summary": "Sync",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/MessageResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\ConversationController",
+                "x-action": "sync",
+                "x-route-name": "chat.conversations.sync",
+                "x-permission": "chat.conversations.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/conversations/{conversationId}/typing": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_conversations_conversationId_typing_typing",
+                "summary": "Typing",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\ConversationController",
+                "x-action": "typing",
+                "x-route-name": "chat.conversations.typing.store",
+                "x-permission": "chat.conversations.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_delete_api_chat_conversations_conversationId_typing_stopTyping",
+                "summary": "Stop Typing",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\ConversationController",
+                "x-action": "stopTyping",
+                "x-route-name": "chat.conversations.typing.destroy",
+                "x-permission": "chat.conversations.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/forums": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_forums_store",
+                "summary": "Store",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Resource created successfully."
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ConversationResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\ForumController",
+                "x-action": "store",
+                "x-route-name": "chat.forums.store",
+                "x-permission": "chat.forums.create",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateForumRequest"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/chat/forums/{conversationId}/activate": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_forums_conversationId_activate_activate",
+                "summary": "Activate",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ConversationResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\ForumController",
+                "x-action": "activate",
+                "x-route-name": "chat.forums.activate",
+                "x-permission": "chat.forums.manage",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/forums/{conversationId}/close": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_forums_conversationId_close_close",
+                "summary": "Close",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ConversationResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\ForumController",
+                "x-action": "close",
+                "x-route-name": "chat.forums.close",
+                "x-permission": "chat.forums.manage",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/forums/{conversationId}/reopen": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_forums_conversationId_reopen_reopen",
+                "summary": "Reopen",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ConversationResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\ForumController",
+                "x-action": "reopen",
+                "x-route-name": "chat.forums.reopen",
+                "x-permission": "chat.forums.manage",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/forums/{conversationId}/sync-participants": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_forums_conversationId_sync_participants_syncParticipants",
+                "summary": "Sync Participants",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ParticipantResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\ForumController",
+                "x-action": "syncParticipants",
+                "x-route-name": "chat.forums.sync-participants",
+                "x-permission": "chat.participants.sync",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SyncForumParticipantsRequest"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/chat/messages/{messageId}": {
+            "delete": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_delete_api_chat_messages_messageId_destroy",
+                "summary": "Destroy",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "messageId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/MessageResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\MessageController",
+                "x-action": "destroy",
+                "x-route-name": "chat.messages.destroy",
+                "x-permission": "chat.messages.delete_own",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/private-conversations/resolve": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_private_conversations_resolve_resolve",
+                "summary": "Resolve",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ConversationResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\PrivateConversationController",
+                "x-action": "resolve",
+                "x-route-name": "chat.private-conversations.resolve",
+                "x-permission": "chat.private.resolve",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ResolvePrivateConversationRequest"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/chat/private-conversations/{conversationId}/close": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_private_conversations_conversationId_close_close",
+                "summary": "Close",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ConversationResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\PrivateConversationController",
+                "x-action": "close",
+                "x-route-name": "chat.private-conversations.close",
+                "x-permission": "chat.conversations.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/public/support-sessions": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_public_support_sessions_store",
+                "summary": "Store",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Resource created successfully."
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/SupportSessionResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\PublicSupportController",
+                "x-action": "store",
+                "x-route-name": "chat.public.support-sessions.store",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreatePublicSupportSessionRequest"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/chat/public/support-sessions/{sessionId}/attachments": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_public_support_sessions_sessionId_attachments_upload",
+                "summary": "Upload",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Resource created successfully."
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/AttachmentResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\PublicSupportController",
+                "x-action": "upload",
+                "x-route-name": "chat.public.support-sessions.attachments.store",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UploadChatAttachmentRequest"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/chat/public/support-sessions/{sessionId}/attachments/{attachmentId}": {
+            "delete": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_delete_api_chat_public_support_sessions_sessionId_attachments_attachmentId_deleteAttachment",
+                "summary": "Delete Attachment",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "attachmentId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\PublicSupportController",
+                "x-action": "deleteAttachment",
+                "x-route-name": "chat.public.support-sessions.attachments.destroy",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator"
+            }
+        },
+        "/api/chat/public/support-sessions/{sessionId}/attachments/{attachmentId}/download": {
+            "get": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_get_api_chat_public_support_sessions_sessionId_attachments_attachmentId_download_download",
+                "summary": "Download",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "attachmentId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\PublicSupportController",
+                "x-action": "download",
+                "x-route-name": "chat.public.support-sessions.attachments.download",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator"
+            }
+        },
+        "/api/chat/public/support-sessions/{sessionId}/attachments/{attachmentId}/preview": {
+            "get": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_get_api_chat_public_support_sessions_sessionId_attachments_attachmentId_preview_preview",
+                "summary": "Preview",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "attachmentId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\PublicSupportController",
+                "x-action": "preview",
+                "x-route-name": "chat.public.support-sessions.attachments.preview",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator"
+            }
+        },
+        "/api/chat/public/support-sessions/{sessionId}/conversation": {
+            "get": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_get_api_chat_public_support_sessions_sessionId_conversation_conversation",
+                "summary": "Conversation",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ConversationResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\PublicSupportController",
+                "x-action": "conversation",
+                "x-route-name": "chat.public.support-sessions.conversation",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator"
+            }
+        },
+        "/api/chat/public/support-sessions/{sessionId}/end": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_public_support_sessions_sessionId_end_end",
+                "summary": "End",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ConversationResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\PublicSupportController",
+                "x-action": "end",
+                "x-route-name": "chat.public.support-sessions.end",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator"
+            }
+        },
+        "/api/chat/public/support-sessions/{sessionId}/messages": {
+            "get": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_get_api_chat_public_support_sessions_sessionId_messages_messages",
+                "summary": "Messages",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/MessageResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\PublicSupportController",
+                "x-action": "messages",
+                "x-route-name": "chat.public.support-sessions.messages",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator"
+            },
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_public_support_sessions_sessionId_messages_send",
+                "summary": "Send",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Resource created successfully."
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/MessageResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\PublicSupportController",
+                "x-action": "send",
+                "x-route-name": "chat.public.support-sessions.messages.store",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SendChatMessageRequest"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/chat/public/support-sessions/{sessionId}/typing": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_public_support_sessions_sessionId_typing_typing",
+                "summary": "Typing",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\PublicSupportController",
+                "x-action": "typing",
+                "x-route-name": "chat.public.support-sessions.typing.store",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator"
+            },
+            "delete": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_delete_api_chat_public_support_sessions_sessionId_typing_stopTyping",
+                "summary": "Stop Typing",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\PublicSupportController",
+                "x-action": "stopTyping",
+                "x-route-name": "chat.public.support-sessions.typing.destroy",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator"
+            }
+        },
+        "/api/chat/support/conversations/{conversationId}/accept": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_support_conversations_conversationId_accept_accept",
+                "summary": "Accept",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ConversationResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\SupportController",
+                "x-action": "accept",
+                "x-route-name": "chat.support.accept",
+                "x-permission": "chat.support.accept",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/support/conversations/{conversationId}/close": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_support_conversations_conversationId_close_close",
+                "summary": "Close",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ConversationResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\SupportController",
+                "x-action": "close",
+                "x-route-name": "chat.support.close",
+                "x-permission": "chat.support.close",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/support/conversations/{conversationId}/reopen": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_support_conversations_conversationId_reopen_reopen",
+                "summary": "Reopen",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ConversationResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\SupportController",
+                "x-action": "reopen",
+                "x-route-name": "chat.support.reopen",
+                "x-permission": "chat.support.reopen",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/support/conversations/{conversationId}/resolve": {
+            "post": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_post_api_chat_support_conversations_conversationId_resolve_resolve",
+                "summary": "Resolve",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "conversationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ConversationResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\SupportController",
+                "x-action": "resolve",
+                "x-route-name": "chat.support.resolve",
+                "x-permission": "chat.support.resolve",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/chat/support/queue": {
+            "get": {
+                "tags": [
+                    "Chat"
+                ],
+                "operationId": "Chat_get_api_chat_support_queue_queue",
+                "summary": "Queue",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "enum": [
+                                "waiting",
+                                "assigned",
+                                "active",
+                                "resolved",
+                                "closed"
+                            ],
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "x-laravel-rules": [
+                                "nullable",
+                                "in:\"waiting\",\"assigned\",\"active\",\"resolved\",\"closed\""
+                            ],
+                            "example": "status_value"
+                        }
+                    },
+                    {
+                        "name": "workspace",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "maxLength": 50,
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "x-laravel-rules": [
+                                "nullable",
+                                "string",
+                                "max:50"
+                            ],
+                            "example": "workspace_value"
+                        }
+                    },
+                    {
+                        "name": "subject",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "maxLength": 200,
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "x-laravel-rules": [
+                                "nullable",
+                                "string",
+                                "max:200"
+                            ],
+                            "example": "subject_value"
+                        }
+                    },
+                    {
+                        "name": "waiting_since",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "format": "date",
+                            "x-laravel-rules": [
+                                "nullable",
+                                "date"
+                            ],
+                            "example": "2026-05-12"
+                        }
+                    },
+                    {
+                        "name": "before",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "format": "uuid",
+                            "x-laravel-rules": [
+                                "nullable",
+                                "uuid"
+                            ],
+                            "example": "00000000-0000-0000-0000-000000000000"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "minimum": 1,
+                            "maximum": 100,
+                            "type": [
+                                "integer",
+                                "null"
+                            ],
+                            "x-laravel-rules": [
+                                "nullable",
+                                "integer",
+                                "min:1",
+                                "max:100"
+                            ],
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/SupportQueueResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Chat\\Presentation\\Http\\Controllers\\SupportController",
+                "x-action": "queue",
+                "x-route-name": "chat.support.queue",
+                "x-permission": "chat.support.queue.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "AttachmentResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": "id_value"
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-resource": "App\\Modules\\Chat\\Presentation\\Http\\Resources\\AttachmentResource"
+            },
+            "ChatActionRequest": {
+                "type": "object",
+                "properties": [],
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\Chat\\Presentation\\Http\\Requests\\ChatActionRequest"
+            },
+            "ConversationResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": "id_value"
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-resource": "App\\Modules\\Chat\\Presentation\\Http\\Resources\\ConversationResource"
+            },
+            "CreateForumRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "maxLength": 200,
+                        "type": "string",
+                        "x-laravel-rules": [
+                            "required",
+                            "string",
+                            "max:200"
+                        ],
+                        "example": "title_value"
+                    },
+                    "description": {
+                        "maxLength": 2000,
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "x-laravel-rules": [
+                            "nullable",
+                            "string",
+                            "max:2000"
+                        ],
+                        "example": "description_value"
+                    },
+                    "context": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": [],
+                            "additionalProperties": false
+                        },
+                        "x-laravel-rules": [
+                            "required",
+                            "array"
+                        ],
+                        "example": [],
+                        "properties": {
+                            "workspace": {
+                                "enum": [
+                                    "operator",
+                                    "student",
+                                    "lecturer",
+                                    "lms",
+                                    "pmb",
+                                    "public"
+                                ],
+                                "type": "string",
+                                "x-laravel-rules": [
+                                    "required",
+                                    "in:\"operator\",\"student\",\"lecturer\",\"lms\",\"pmb\",\"public\""
+                                ],
+                                "example": "workspace_value"
+                            },
+                            "module": {
+                                "maxLength": 100,
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "x-laravel-rules": [
+                                    "nullable",
+                                    "string",
+                                    "max:100"
+                                ],
+                                "example": "module_value"
+                            },
+                            "entity_type": {
+                                "maxLength": 100,
+                                "type": "string",
+                                "x-laravel-rules": [
+                                    "required",
+                                    "string",
+                                    "max:100"
+                                ],
+                                "example": "entity_type_value"
+                            },
+                            "entity_id": {
+                                "maxLength": 150,
+                                "type": "string",
+                                "x-laravel-rules": [
+                                    "required",
+                                    "string",
+                                    "max:150"
+                                ],
+                                "example": "entity_id_value"
+                            },
+                            "class_id": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "x-laravel-rules": [
+                                    "nullable"
+                                ],
+                                "example": "class_id_value"
+                            },
+                            "course_id": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "x-laravel-rules": [
+                                    "nullable"
+                                ],
+                                "example": "course_id_value"
+                            },
+                            "meeting_id": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "x-laravel-rules": [
+                                    "nullable"
+                                ],
+                                "example": "meeting_id_value"
+                            },
+                            "assignment_id": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "x-laravel-rules": [
+                                    "nullable"
+                                ],
+                                "example": "assignment_id_value"
+                            }
+                        },
+                        "_required": {
+                            "workspace": true,
+                            "entity_type": true,
+                            "entity_id": true
+                        }
+                    },
+                    "participant_source": {
+                        "enum": [
+                            "lms_class",
+                            "injected"
+                        ],
+                        "type": "string",
+                        "x-laravel-rules": [
+                            "required",
+                            "in:\"lms_class\",\"injected\""
+                        ],
+                        "example": "participant_source_value"
+                    },
+                    "participants": {
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "actor_id": {
+                                    "type": "string",
+                                    "x-laravel-rules": [
+                                        "required",
+                                        "string"
+                                    ],
+                                    "example": "actor_id_value"
+                                },
+                                "role": {
+                                    "enum": [
+                                        "lecturer",
+                                        "student",
+                                        "member"
+                                    ],
+                                    "type": "string",
+                                    "x-laravel-rules": [
+                                        "required",
+                                        "in:\"lecturer\",\"student\",\"member\""
+                                    ],
+                                    "example": "role_value"
+                                }
+                            },
+                            "additionalProperties": false,
+                            "_required": {
+                                "actor_id": true,
+                                "role": true
+                            }
+                        },
+                        "x-laravel-rules": [
+                            "sometimes",
+                            "array",
+                            "max:500"
+                        ],
+                        "example": []
+                    },
+                    "settings": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "x-laravel-rules": [
+                            "sometimes",
+                            "array"
+                        ],
+                        "example": [],
+                        "properties": {
+                            "allow_reply": {
+                                "type": "boolean",
+                                "x-laravel-rules": [
+                                    "sometimes",
+                                    "boolean"
+                                ],
+                                "example": true
+                            },
+                            "allow_file": {
+                                "type": "boolean",
+                                "x-laravel-rules": [
+                                    "sometimes",
+                                    "boolean"
+                                ],
+                                "example": true
+                            },
+                            "allow_image": {
+                                "type": "boolean",
+                                "x-laravel-rules": [
+                                    "sometimes",
+                                    "boolean"
+                                ],
+                                "example": true
+                            }
+                        }
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\Chat\\Presentation\\Http\\Requests\\CreateForumRequest",
+                "required": [
+                    "title",
+                    "context",
+                    "participant_source"
+                ]
+            },
+            "CreatePublicSupportSessionRequest": {
+                "type": "object",
+                "properties": {
+                    "display_name": {
+                        "maxLength": 120,
+                        "type": "string",
+                        "x-laravel-rules": [
+                            "required",
+                            "string",
+                            "max:120"
+                        ],
+                        "example": "display_name_value"
+                    },
+                    "email": {
+                        "maxLength": 254,
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "email",
+                        "x-laravel-rules": [
+                            "nullable",
+                            "email:rfc",
+                            "max:254"
+                        ],
+                        "example": "user@kampus.ac.id"
+                    },
+                    "subject": {
+                        "maxLength": 200,
+                        "type": "string",
+                        "x-laravel-rules": [
+                            "required",
+                            "string",
+                            "max:200"
+                        ],
+                        "example": "subject_value"
+                    },
+                    "initial_message": {
+                        "maxLength": 5000,
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "x-laravel-rules": [
+                            "nullable",
+                            "string",
+                            "max:5000"
+                        ],
+                        "example": "initial_message_value"
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\Chat\\Presentation\\Http\\Requests\\CreatePublicSupportSessionRequest",
+                "required": [
+                    "display_name",
+                    "subject"
+                ]
+            },
+            "MarkChatReadRequest": {
+                "type": "object",
+                "properties": {
+                    "last_read_sequence": {
+                        "minimum": 1,
+                        "type": "integer",
+                        "x-laravel-rules": [
+                            "required",
+                            "integer",
+                            "min:1"
+                        ],
+                        "example": 1
+                    },
+                    "last_read_message_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid",
+                        "x-laravel-rules": [
+                            "nullable",
+                            "uuid"
+                        ],
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\Chat\\Presentation\\Http\\Requests\\MarkChatReadRequest",
+                "required": [
+                    "last_read_sequence"
+                ]
+            },
+            "MessageResource": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "format": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-resource": "App\\Modules\\Chat\\Presentation\\Http\\Resources\\MessageResource"
+            },
+            "ParticipantResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": "id_value"
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-resource": "App\\Modules\\Chat\\Presentation\\Http\\Resources\\ParticipantResource"
+            },
+            "ReadCursorResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": "id_value"
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-resource": "App\\Modules\\Chat\\Presentation\\Http\\Resources\\ReadCursorResource"
+            },
+            "ResolvePrivateConversationRequest": {
+                "type": "object",
+                "properties": {
+                    "target_actor_id": {
+                        "type": "string",
+                        "x-laravel-rules": [
+                            "required",
+                            "string"
+                        ],
+                        "example": "target_actor_id_value"
+                    },
+                    "context": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": [],
+                            "additionalProperties": false
+                        },
+                        "x-laravel-rules": [
+                            "required",
+                            "array"
+                        ],
+                        "example": [],
+                        "properties": {
+                            "workspace": {
+                                "enum": [
+                                    "operator",
+                                    "student",
+                                    "lecturer",
+                                    "lms",
+                                    "pmb"
+                                ],
+                                "type": "string",
+                                "x-laravel-rules": [
+                                    "required",
+                                    "in:\"operator\",\"student\",\"lecturer\",\"lms\",\"pmb\""
+                                ],
+                                "example": "workspace_value"
+                            },
+                            "module": {
+                                "maxLength": 100,
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "x-laravel-rules": [
+                                    "nullable",
+                                    "string",
+                                    "max:100"
+                                ],
+                                "example": "module_value"
+                            },
+                            "entity_type": {
+                                "maxLength": 100,
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "x-laravel-rules": [
+                                    "nullable",
+                                    "string",
+                                    "max:100"
+                                ],
+                                "example": "entity_type_value"
+                            },
+                            "entity_id": {
+                                "maxLength": 150,
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "x-laravel-rules": [
+                                    "nullable",
+                                    "string",
+                                    "max:150"
+                                ],
+                                "example": "entity_id_value"
+                            }
+                        },
+                        "_required": {
+                            "workspace": true
+                        }
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\Chat\\Presentation\\Http\\Requests\\ResolvePrivateConversationRequest",
+                "required": [
+                    "target_actor_id",
+                    "context"
+                ]
+            },
+            "SendChatMessageRequest": {
+                "type": "object",
+                "properties": {
+                    "client_message_id": {
+                        "maxLength": 64,
+                        "type": "string",
+                        "x-laravel-rules": [
+                            "required",
+                            "string",
+                            "max:64",
+                            "regex:/^[A-Za-z0-9-]+$/"
+                        ],
+                        "example": "client_message_id_value"
+                    },
+                    "text": {
+                        "maxLength": 5000,
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "x-laravel-rules": [
+                            "nullable",
+                            "string",
+                            "max:5000"
+                        ],
+                        "example": "text_value"
+                    },
+                    "reply_to_message_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid",
+                        "x-laravel-rules": [
+                            "nullable",
+                            "uuid"
+                        ],
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "attachment_ids": {
+                        "maxItems": 5,
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid",
+                            "x-laravel-rules": [
+                                "uuid"
+                            ],
+                            "example": "00000000-0000-0000-0000-000000000000"
+                        },
+                        "x-laravel-rules": [
+                            "sometimes",
+                            "array",
+                            "max:5"
+                        ],
+                        "example": []
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\Chat\\Presentation\\Http\\Requests\\SendChatMessageRequest",
+                "required": [
+                    "client_message_id"
+                ]
+            },
+            "SupportQueueRequest": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "enum": [
+                            "waiting",
+                            "assigned",
+                            "active",
+                            "resolved",
+                            "closed"
+                        ],
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "x-laravel-rules": [
+                            "nullable",
+                            "in:\"waiting\",\"assigned\",\"active\",\"resolved\",\"closed\""
+                        ],
+                        "example": "status_value"
+                    },
+                    "workspace": {
+                        "maxLength": 50,
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "x-laravel-rules": [
+                            "nullable",
+                            "string",
+                            "max:50"
+                        ],
+                        "example": "workspace_value"
+                    },
+                    "subject": {
+                        "maxLength": 200,
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "x-laravel-rules": [
+                            "nullable",
+                            "string",
+                            "max:200"
+                        ],
+                        "example": "subject_value"
+                    },
+                    "waiting_since": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date",
+                        "x-laravel-rules": [
+                            "nullable",
+                            "date"
+                        ],
+                        "example": "2026-05-12"
+                    },
+                    "before": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid",
+                        "x-laravel-rules": [
+                            "nullable",
+                            "uuid"
+                        ],
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "limit": {
+                        "minimum": 1,
+                        "maximum": 100,
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "x-laravel-rules": [
+                            "nullable",
+                            "integer",
+                            "min:1",
+                            "max:100"
+                        ],
+                        "example": 1
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\Chat\\Presentation\\Http\\Requests\\SupportQueueRequest"
+            },
+            "SupportQueueResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": "id_value"
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-resource": "App\\Modules\\Chat\\Presentation\\Http\\Resources\\SupportQueueResource"
+            },
+            "SupportSessionResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": "id_value"
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-resource": "App\\Modules\\Chat\\Presentation\\Http\\Resources\\SupportSessionResource"
+            },
+            "SyncForumParticipantsRequest": {
+                "type": "object",
+                "properties": {
+                    "participants": {
+                        "maxItems": 1000,
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "actor_id": {
+                                    "type": "string",
+                                    "x-laravel-rules": [
+                                        "required",
+                                        "string"
+                                    ],
+                                    "example": "actor_id_value"
+                                },
+                                "role": {
+                                    "enum": [
+                                        "lecturer",
+                                        "student",
+                                        "member"
+                                    ],
+                                    "type": "string",
+                                    "x-laravel-rules": [
+                                        "required",
+                                        "in:\"lecturer\",\"student\",\"member\""
+                                    ],
+                                    "example": "role_value"
+                                }
+                            },
+                            "additionalProperties": false,
+                            "_required": {
+                                "actor_id": true,
+                                "role": true
+                            }
+                        },
+                        "x-laravel-rules": [
+                            "required",
+                            "array",
+                            "max:1000"
+                        ],
+                        "example": []
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\Chat\\Presentation\\Http\\Requests\\SyncForumParticipantsRequest",
+                "required": [
+                    "participants"
+                ]
+            },
+            "UploadChatAttachmentRequest": {
+                "type": "object",
+                "properties": {
+                    "conversation_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "x-laravel-rules": [
+                            "required",
+                            "uuid"
+                        ],
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    "file": {
+                        "maxLength": 10240,
+                        "type": "string",
+                        "format": "binary",
+                        "x-laravel-rules": [
+                            "required",
+                            "file",
+                            "max:10240",
+                            "mimetypes:image/jpeg,image/png,image/webp,application/pdf,text/plain,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                        ]
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\Chat\\Presentation\\Http\\Requests\\UploadChatAttachmentRequest",
+                "required": [
+                    "conversation_id",
+                    "file"
+                ]
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT/OAuth2 access token"
+            },
+            "oauth2": {
+                "type": "oauth2",
+                "flows": {
+                    "authorizationCode": {
+                        "authorizationUrl": "/api/iam/oauth/authorize",
+                        "tokenUrl": "/api/iam/oauth/token",
+                        "scopes": {}
+                    },
+                    "password": {
+                        "tokenUrl": "/api/iam/oauth/token",
+                        "scopes": {}
+                    }
+                }
+            }
+        },
+        "responses": {
+            "Unauthenticated": {
+                "description": "Unauthenticated.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "example": "Unauthenticated."
+                                },
+                                "code": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "example": "UNAUTHENTICATED"
+                                },
+                                "errors": {
+                                    "type": [
+                                        "object",
+                                        "array"
+                                    ]
+                                },
+                                "meta": {
+                                    "type": "object",
+                                    "properties": {
+                                        "correlation_id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": true
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message",
+                                "errors",
+                                "meta"
+                            ]
+                        }
+                    }
+                }
+            },
+            "Forbidden": {
+                "description": "Forbidden.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "example": "You do not have permission."
+                                },
+                                "code": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "example": "PERMISSION_DENIED"
+                                },
+                                "errors": {
+                                    "type": [
+                                        "object",
+                                        "array"
+                                    ]
+                                },
+                                "meta": {
+                                    "type": "object",
+                                    "properties": {
+                                        "correlation_id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": true
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message",
+                                "errors",
+                                "meta"
+                            ]
+                        }
+                    }
+                }
+            },
+            "ValidationError": {
+                "description": "Validation failed.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "example": "Validation failed."
+                                },
+                                "code": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "example": "VALIDATION_ERROR"
+                                },
+                                "errors": {
+                                    "type": [
+                                        "object",
+                                        "array"
+                                    ]
+                                },
+                                "meta": {
+                                    "type": "object",
+                                    "properties": {
+                                        "correlation_id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": true
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message",
+                                "errors",
+                                "meta"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

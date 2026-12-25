@@ -1,0 +1,14 @@
+[
+  { "id": "dashboard", "label": "Dashboard", "href": "/dashboard", "icon": "pi pi-home" },
+  {
+    "id": "pendaftaran",
+    "label": "Pendaftaran",
+    "icon": "pi pi-file-edit",
+    "children": [
+      { "id": "data-pendaftar", "label": "Data Pendaftar", "href": "#", "icon": "pi pi-users" },
+      { "id": "dokumen", "label": "Dokumen", "href": "#", "icon": "pi pi-folder" }
+    ]
+  },
+  { "id": "seleksi", "label": "Seleksi", "href": "#", "icon": "pi pi-verified" },
+  { "id": "pengumuman", "label": "Pengumuman", "href": "#", "icon": "pi pi-megaphone" }
+]

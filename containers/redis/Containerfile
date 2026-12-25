@@ -1,0 +1,19 @@
+FROM docker.io/library/redis:7-alpine
+
+LABEL org.opencontainers.image.title="superapps-redis"
+LABEL org.opencontainers.image.description="Redis runtime for Superapps Kampus"
+
+COPY redis.conf /usr/local/etc/redis/redis.conf
+
+RUN mkdir -p /data \
+    && chown -R redis:redis /data /usr/local/etc/redis/redis.conf
+
+USER redis
+
+EXPOSE 6379
+VOLUME ["/data"]
+
+HEALTHCHECK --interval=10s --timeout=3s --retries=5 \
+    CMD ["sh", "-ec", "test -n \"${REDIS_PASSWORD:-}\" && REDISCLI_AUTH=\"$REDIS_PASSWORD\" redis-cli -h 127.0.0.1 -p 6379 ping | grep -q PONG"]
+
+CMD ["redis-server", "/usr/local/etc/redis/redis.conf"]

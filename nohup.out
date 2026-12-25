@@ -1,0 +1,22 @@
+Cannot load Zend OPcache - it was already loaded
+
+  2026-06-02 08:14:50 Running ['artisan' shared:documents:parse]  592.09ms DONE
+  ⇂ '/usr/local/bin/php' 'artisan' shared:documents:parse > '/dev/null' 2>&1  
+
+Cannot load Zend OPcache - it was already loaded
+
+   INFO  Running scheduled tasks.  
+
+Cannot load Zend OPcache - it was already loaded
+
+   INFO  Running scheduled tasks.  
+
+Cannot load Zend OPcache - it was already loaded
+
+   INFO  Running scheduled tasks.  
+
+Cannot load Zend OPcache - it was already loaded
+   INFO  Skipping ['/usr/local/bin/php' 'artisan' shared:documents:parse > '/dev/null' 2>&1] because the command already ran on another server.  
+
+   INFO  Skipping ['/usr/local/bin/php' 'artisan' shared:documents:parse > '/dev/null' 2>&1] because the command already ran on another server.  
+

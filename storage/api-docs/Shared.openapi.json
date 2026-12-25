@@ -1,0 +1,304 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Superapps Kampus API - Shared",
+        "version": "1.0.0",
+        "description": "Generated OpenAPI documentation for Superapps Kampus modular backend."
+    },
+    "servers": [
+        {
+            "url": "http://localhost",
+            "description": "local"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Shared",
+            "description": "Shared module endpoints"
+        }
+    ],
+    "paths": {
+        "/api/shared/preview/{encodedFileId}": {
+            "get": {
+                "tags": [
+                    "Shared"
+                ],
+                "operationId": "Shared_get_api_shared_preview_encodedFileId_show",
+                "summary": "Show",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "encodedFileId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "mode",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "enum": [
+                                "ori",
+                                "thumb"
+                            ],
+                            "type": "string",
+                            "x-laravel-rules": [
+                                "required",
+                                "in:ori,thumb"
+                            ],
+                            "example": "mode_value"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Shared\\Presentation\\Http\\Controllers\\PreviewController",
+                "x-action": "show",
+                "x-route-name": "shared.preview.show",
+                "x-permission": null,
+                "x-generated-from": "superapps-openapi-generator"
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "PreviewSharedFileRequest": {
+                "type": "object",
+                "properties": {
+                    "mode": {
+                        "enum": [
+                            "ori",
+                            "thumb"
+                        ],
+                        "type": "string",
+                        "x-laravel-rules": [
+                            "required",
+                            "in:ori,thumb"
+                        ],
+                        "example": "mode_value"
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\Shared\\Presentation\\Http\\Requests\\PreviewSharedFileRequest",
+                "required": [
+                    "mode"
+                ]
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT/OAuth2 access token"
+            },
+            "oauth2": {
+                "type": "oauth2",
+                "flows": {
+                    "authorizationCode": {
+                        "authorizationUrl": "/api/iam/oauth/authorize",
+                        "tokenUrl": "/api/iam/oauth/token",
+                        "scopes": {}
+                    },
+                    "password": {
+                        "tokenUrl": "/api/iam/oauth/token",
+                        "scopes": {}
+                    }
+                }
+            }
+        },
+        "responses": {
+            "Unauthenticated": {
+                "description": "Unauthenticated.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "example": "Unauthenticated."
+                                },
+                                "code": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "example": "UNAUTHENTICATED"
+                                },
+                                "errors": {
+                                    "type": [
+                                        "object",
+                                        "array"
+                                    ]
+                                },
+                                "meta": {
+                                    "type": "object",
+                                    "properties": {
+                                        "correlation_id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": true
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message",
+                                "errors",
+                                "meta"
+                            ]
+                        }
+                    }
+                }
+            },
+            "Forbidden": {
+                "description": "Forbidden.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "example": "You do not have permission."
+                                },
+                                "code": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "example": "PERMISSION_DENIED"
+                                },
+                                "errors": {
+                                    "type": [
+                                        "object",
+                                        "array"
+                                    ]
+                                },
+                                "meta": {
+                                    "type": "object",
+                                    "properties": {
+                                        "correlation_id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": true
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message",
+                                "errors",
+                                "meta"
+                            ]
+                        }
+                    }
+                }
+            },
+            "ValidationError": {
+                "description": "Validation failed.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "example": "Validation failed."
+                                },
+                                "code": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "example": "VALIDATION_ERROR"
+                                },
+                                "errors": {
+                                    "type": [
+                                        "object",
+                                        "array"
+                                    ]
+                                },
+                                "meta": {
+                                    "type": "object",
+                                    "properties": {
+                                        "correlation_id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": true
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message",
+                                "errors",
+                                "meta"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

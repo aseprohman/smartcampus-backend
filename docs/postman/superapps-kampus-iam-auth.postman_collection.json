@@ -1,0 +1,339 @@
+{
+  "info": {
+    "_postman_id": "6a6c9cc0-1f8c-4e3b-94e6-2cc4ff8c0a71",
+    "name": "Superapps Kampus IAM Auth",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection untuk flow auth IAM Superapps Kampus dengan login compact, authorization context terpisah, dan Bearer token di header."
+  },
+  "item": [
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login status is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "var json = pm.response.json();",
+              "var accessToken = json && json.data ? json.data.access_token : null;",
+              "var refreshToken = json && json.data ? json.data.refresh_token : null;",
+              "",
+              "if (accessToken) {",
+              "    pm.collectionVariables.set('access_token', accessToken);",
+              "}",
+              "",
+              "if (refreshToken) {",
+              "    pm.collectionVariables.set('refresh_token', refreshToken);",
+              "}",
+              "",
+              "pm.test('Login response stays compact', function () {",
+              "    pm.expect(json.data).to.not.have.property('permissions');",
+              "    pm.expect(json.data).to.not.have.property('roles');",
+              "    pm.expect(json.data).to.not.have.property('scopes');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Request-Id",
+            "value": "{{request_id}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"asep2\",\n  \"identifier_type\": \"username\",\n  \"password\": \"R@5by-5h0p2025\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/iam/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "iam",
+            "auth",
+            "login"
+          ]
+        },
+        "description": "Login compact. Token disimpan ke collection variables `access_token` dan `refresh_token`."
+      },
+      "response": []
+    },
+    {
+      "name": "Authorization Context",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Authorization context status is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "var json = pm.response.json();",
+              "",
+              "pm.test('Permissions live in authorization response', function () {",
+              "    pm.expect(json.data).to.have.property('permissions');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Request-Id",
+            "value": "{{request_id}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/iam/auth/authorization",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "iam",
+            "auth",
+            "authorization"
+          ]
+        },
+        "description": "Ambil authorization context setelah login berhasil. Permissions tidak lagi dikirim dari endpoint login."
+      },
+      "response": []
+    },
+    {
+      "name": "Me",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Request-Id",
+            "value": "{{request_id}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/iam/auth/me",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "iam",
+            "auth",
+            "me"
+          ]
+        },
+        "description": "Ambil profil user terautentikasi dengan Bearer token."
+      },
+      "response": []
+    },
+    {
+      "name": "Refresh Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Refresh status is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "var json = pm.response.json();",
+              "var accessToken = json && json.data ? json.data.access_token : null;",
+              "var refreshToken = json && json.data ? json.data.refresh_token : null;",
+              "",
+              "if (accessToken) {",
+              "    pm.collectionVariables.set('access_token', accessToken);",
+              "}",
+              "",
+              "if (refreshToken) {",
+              "    pm.collectionVariables.set('refresh_token', refreshToken);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Request-Id",
+            "value": "{{request_id}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\",\n  \"device_name\": \"Browser Session\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/iam/auth/refresh",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "iam",
+            "auth",
+            "refresh"
+          ]
+        },
+        "description": "Refresh access token dan update collection variables jika response mengembalikan pasangan token baru."
+      },
+      "response": []
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Request-Id",
+            "value": "{{request_id}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/iam/auth/logout",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "iam",
+            "auth",
+            "logout"
+          ]
+        },
+        "description": "Logout session dengan Bearer token aktif."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8080",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refresh_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "request_id",
+      "value": "11111111-1111-4111-8111-111111111111",
+      "type": "string"
+    }
+  ]
+}

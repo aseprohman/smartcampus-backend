@@ -1,0 +1,28 @@
+{
+  "name": "superapps/openapi-generator",
+  "description": "Artisan generator for module-scoped OpenAPI and Swagger UI documentation for Superapps Kampus modular Laravel backend.",
+  "type": "library",
+  "license": "proprietary",
+  "autoload": {
+    "psr-4": {
+      "Superapps\\OpenApiGenerator\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Superapps\\OpenApiGenerator\\OpenApiGeneratorServiceProvider"
+      ]
+    }
+  },
+  "require": {
+    "php": ">=8.2",
+    "illuminate/support": ">=10.0",
+    "illuminate/routing": ">=10.0",
+    "illuminate/console": ">=10.0",
+    "illuminate/filesystem": ">=10.0"
+  },
+  "suggest": {
+    "symfony/yaml": "Required only when generating YAML output instead of JSON."
+  }
+}

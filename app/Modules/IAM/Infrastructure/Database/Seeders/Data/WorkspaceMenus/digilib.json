@@ -1,0 +1,67 @@
+[
+  {
+    "id": "dashboard",
+    "label": "Dashboard",
+    "href": "/dashboard",
+    "icon": "pi pi-home",
+    "permission": "library.dashboard.view"
+  },
+  {
+    "id": "services",
+    "label": "Layanan",
+    "icon": "pi pi-briefcase",
+    "children": [
+      { "id": "circulation", "label": "Sirkulasi", "href": "/circulation", "icon": "pi pi-arrow-right-arrow-left", "permission": "library.circulation.view" },
+      { "id": "reservations", "label": "Reservasi", "href": "/reservations", "icon": "pi pi-calendar", "permission": "library.reservations.view" },
+      { "id": "fines", "label": "Denda", "href": "/fines", "icon": "pi pi-wallet", "permission": "library.fines.view" },
+      { "id": "visitors", "label": "Pengunjung", "href": "/visitors", "icon": "pi pi-id-card", "permission": "library.visitors.visits.view" }
+    ]
+  },
+  {
+    "id": "collections",
+    "label": "Koleksi",
+    "icon": "pi pi-book",
+    "children": [
+      { "id": "catalog", "label": "Katalog", "href": "/management/catalog", "icon": "pi pi-book", "permission": "library.catalog.view" },
+      { "id": "items", "label": "Eksemplar", "href": "/collection/items", "icon": "pi pi-box", "permission": "library.items.view" },
+      { "id": "authority", "label": "Authority", "href": "/management/authority/authors", "icon": "pi pi-tags", "permission": "library.authority.view" },
+      { "id": "repository", "label": "Repository Digital", "href": "/repository", "icon": "pi pi-cloud-upload", "permission": "library.repository.view" },
+      { "id": "serials", "label": "Serial Control", "href": "/serials", "icon": "pi pi-calendar-clock", "permission": "library.serial.subscriptions.index" }
+    ]
+  },
+  {
+    "id": "memberships",
+    "label": "Keanggotaan",
+    "icon": "pi pi-users",
+    "children": [
+      { "id": "members", "label": "Anggota", "href": "/members", "icon": "pi pi-users", "permission": "library.members.view" },
+      { "id": "membership-types", "label": "Jenis Keanggotaan", "href": "/management/membership-types", "icon": "pi pi-id-card", "permission": "library.members.view" }
+    ]
+  },
+  {
+    "id": "inventory",
+    "label": "Akuisisi & Inventaris",
+    "icon": "pi pi-box",
+    "children": [
+      { "id": "acquisitions", "label": "Pengadaan", "href": "/management/acquisitions", "icon": "pi pi-shopping-cart", "permission": "library.acquisition.orders.index" },
+      { "id": "stock-take", "label": "Stock Opname", "href": "/stock-take", "icon": "pi pi-barcode", "permission": "library.stocktake.view" }
+    ]
+  },
+  {
+    "id": "reports",
+    "label": "Laporan",
+    "href": "/reports",
+    "icon": "pi pi-chart-bar",
+    "permission": "library.reports.view"
+  },
+  {
+    "id": "settings",
+    "label": "Pengaturan",
+    "icon": "pi pi-cog",
+    "children": [
+      { "id": "loan-policies", "label": "Kebijakan Peminjaman", "href": "/management/loan-policies", "icon": "pi pi-sliders-h", "permission": "library.loan-policy.view" },
+      { "id": "configuration", "label": "Konfigurasi", "href": "/configuration", "icon": "pi pi-cog", "permission": "library.configuration.view" },
+      { "id": "integrations", "label": "Integrasi", "href": "/integrations", "icon": "pi pi-share-alt", "permission": "library.integration.view" }
+    ]
+  }
+]

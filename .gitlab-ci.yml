@@ -1,0 +1,90 @@
+stages:
+  - quality
+  - build
+  - scan
+  - deploy
+
+variables:
+  STORAGE_DRIVER: vfs
+  BUILDAH_FORMAT: docker
+
+composer-validate:
+  stage: quality
+  image: docker.io/library/composer:2
+  script:
+    - composer validate --strict --no-check-publish
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+
+php-syntax:
+  stage: quality
+  image: docker.io/library/php:8.4-cli
+  script:
+    - find app config database routes tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+
+build-images:
+  stage: build
+  image: quay.io/buildah/stable:v1.39
+  before_script:
+    - printf '%s' "$CI_REGISTRY_PASSWORD" | buildah login --username "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+  script:
+    - buildah bud --pull --target php-base --tag "$CI_REGISTRY_IMAGE/app:$CI_COMMIT_SHA" --file Containerfile .
+    - buildah push --digestfile app.digest "$CI_REGISTRY_IMAGE/app:$CI_COMMIT_SHA"
+    - buildah bud --pull --target web --tag "$CI_REGISTRY_IMAGE/web:$CI_COMMIT_SHA" --file Containerfile .
+    - buildah push --digestfile web.digest "$CI_REGISTRY_IMAGE/web:$CI_COMMIT_SHA"
+    - printf 'BACKEND_APP_IMAGE=%s/app@%s\n' "$CI_REGISTRY_IMAGE" "$(cat app.digest)" > build.env
+    - printf 'BACKEND_WEB_IMAGE=%s/web@%s\n' "$CI_REGISTRY_IMAGE" "$(cat web.digest)" >> build.env
+  artifacts:
+    reports:
+      dotenv: build.env
+    paths:
+      - app.digest
+      - web.digest
+    expire_in: 7 days
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+
+scan-images:
+  stage: scan
+  image:
+    name: docker.io/aquasec/trivy:0.58.2
+    entrypoint: [""]
+  needs:
+    - job: build-images
+      artifacts: true
+  variables:
+    TRIVY_USERNAME: $CI_REGISTRY_USER
+    TRIVY_PASSWORD: $CI_REGISTRY_PASSWORD
+  script:
+    - trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed "$BACKEND_APP_IMAGE"
+    - trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed "$BACKEND_WEB_IMAGE"
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+
+deploy-production:
+  stage: deploy
+  image:
+    name: docker.io/curlimages/curl:8.10.1
+    entrypoint: [""]
+  needs:
+    - job: build-images
+      artifacts: true
+    - scan-images
+  script:
+    - >-
+      curl --fail-with-body --request POST
+      --form "token=${DEPLOYMENT_TRIGGER_TOKEN}"
+      --form "ref=main"
+      --form "variables[DEPLOY_COMPONENT]=backend"
+      --form "variables[DEPLOY_BACKEND_APP_IMAGE]=${BACKEND_APP_IMAGE}"
+      --form "variables[DEPLOY_BACKEND_WEB_IMAGE]=${BACKEND_WEB_IMAGE}"
+      --form "variables[UPSTREAM_COMMIT_SHA]=${CI_COMMIT_SHA}"
+      --form "variables[UPSTREAM_PROJECT_PATH]=${CI_PROJECT_PATH}"
+      "${CI_API_V4_URL}/projects/${DEPLOYMENT_PROJECT_ID}/trigger/pipeline"
+  environment:
+    name: production
+  resource_group: production
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'

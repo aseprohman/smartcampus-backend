@@ -1,0 +1,63 @@
+[
+  { "id": "dashboard", "label": "Dashboard", "href": "/dashboard", "icon": "pi pi-home" },
+  {
+    "id": "perkuliahan", "label": "Perkuliahan", "icon": "pi pi-calendar",
+    "children": [
+      { "id": "kelas-saya", "label": "Kelas Saya", "href": "/perkuliahan/kelas-saya", "icon": "pi pi-users", "permission": "lecturer.me.context.show" },
+      { "id": "jadwal-mengajar", "label": "Jadwal Mengajar", "href": "#", "icon": "pi pi-calendar" },
+      { "id": "kalender-akademik", "label": "Kalender Akademik", "href": "/perkuliahan/kalender-akademik", "icon": "pi pi-calendar-plus", "permission": "lecturer.me.calendar.index" },
+      { "id": "riwayat-mengajar", "label": "Riwayat Mengajar", "href": "/perkuliahan/riwayat-mengajar", "icon": "pi pi-history", "permission": "lecturer.me.teaching_history.index" }
+    ]
+  },
+  {
+    "id": "mahasiswa", "label": "Mahasiswa", "icon": "pi pi-users",
+    "children": [
+      { "id": "mahasiswa-kelas", "label": "Mahasiswa Kelas", "href": "#", "icon": "pi pi-users" },
+      { "id": "bimbingan-akademik", "label": "Bimbingan Akademik", "href": "#", "icon": "pi pi-user-edit" },
+      { "id": "monitoring-mahasiswa", "label": "Monitoring Mahasiswa", "href": "#", "icon": "pi pi-chart-bar" }
+    ]
+  },
+  {
+    "id": "presensi", "label": "Presensi", "icon": "pi pi-clock",
+    "children": [
+      { "id": "presensi-perkuliahan", "label": "Presensi Perkuliahan", "href": "#", "icon": "pi pi-check-circle" },
+      { "id": "rekap-presensi", "label": "Rekap Presensi", "href": "#", "icon": "pi pi-list" }
+    ]
+  },
+  {
+    "id": "akademik-dosen", "label": "Akademik Dosen", "icon": "pi pi-id-card",
+    "children": [
+      { "id": "beban-mengajar", "label": "Beban Mengajar", "href": "#", "icon": "pi pi-chart-pie" },
+      { "id": "mata-kuliah-diampu", "label": "Mata Kuliah Diampu", "href": "#", "icon": "pi pi-book" },
+      { "id": "rps", "label": "RPS", "href": "#", "icon": "pi pi-file" },
+      { "id": "riwayat-akademik", "label": "Riwayat Akademik", "href": "#", "icon": "pi pi-history" }
+    ]
+  },
+  {
+    "id": "komunikasi", "label": "Komunikasi", "icon": "pi pi-comments",
+    "children": [
+      { "id": "pesan", "label": "Pesan", "href": "#", "icon": "pi pi-envelope" },
+      { "id": "forum", "label": "Forum", "href": "#", "icon": "pi pi-comments" },
+      { "id": "pengumuman", "label": "Pengumuman", "href": "#", "icon": "pi pi-megaphone" },
+      { "id": "notifikasi", "label": "Notifikasi", "href": "#", "icon": "pi pi-bell" }
+    ]
+  },
+  { "id": "survey-saya", "label": "Survey Saya", "href": "/survey", "icon": "pi pi-clipboard", "permission": "survey.my_surveys.index" },
+  {
+    "id": "laporan", "label": "Laporan", "icon": "pi pi-chart-bar",
+    "children": [
+      { "id": "rekap-nilai", "label": "Rekap Nilai", "href": "#", "icon": "pi pi-table" },
+      { "id": "rekap-presensi-laporan", "label": "Rekap Presensi", "href": "#", "icon": "pi pi-list" },
+      { "id": "aktivitas-pembelajaran", "label": "Aktivitas Pembelajaran", "href": "#", "icon": "pi pi-chart-line" },
+      { "id": "laporan-obe", "label": "Laporan OBE", "href": "#", "icon": "pi pi-chart-pie" }
+    ]
+  },
+  {
+    "id": "akun", "label": "Akun", "icon": "pi pi-user",
+    "children": [
+      { "id": "profil", "label": "Profil", "href": "#", "icon": "pi pi-user" },
+      { "id": "preferensi", "label": "Preferensi", "href": "#", "icon": "pi pi-sliders-h" },
+      { "id": "keamanan", "label": "Keamanan", "href": "#", "icon": "pi pi-lock" }
+    ]
+  }
+]

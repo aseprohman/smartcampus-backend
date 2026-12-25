@@ -1,0 +1,543 @@
+[
+  {
+    "id": "dashboard",
+    "label": "Dashboard",
+    "href": "/dashboard"
+  },
+  {
+    "id": "akademik",
+    "label": "Akademik",
+    "children": [
+      {
+        "id": "akademik-aktivitas",
+        "label": "Aktivitas",
+        "href": "/akademik/aktivitas"
+      },
+      {
+        "id": "akademik-jadwal",
+        "label": "Jadwal",
+        "children": [
+          {
+            "id": "akademik-jadwal-generator",
+            "label": "Generator",
+            "href": "/akademik/jadwal/generator"
+          },
+          {
+            "id": "akademik-jadwal-kelas",
+            "label": "Kelas",
+            "href": "/akademik/jadwal/kelas"
+          },
+          {
+            "id": "akademik-jadwal-resume",
+            "label": "Resume",
+            "href": "/akademik/jadwal/resume"
+          },
+          {
+            "id": "akademik-jadwal-tanggal-perkuliahan",
+            "label": "Tanggal Perkuliahan",
+            "href": "/akademik/jadwal/tanggal-perkuliahan"
+          }
+        ]
+      },
+      {
+        "id": "akademik-kalender",
+        "label": "Kalender",
+        "href": "/akademik/kalender"
+      },
+      {
+        "id": "akademik-kurikulum",
+        "label": "Kurikulum",
+        "children": [
+          {
+            "id": "akademik-kurikulum-analytic",
+            "label": "Analytic",
+            "href": "/akademik/kurikulum/analytic"
+          },
+          {
+            "id": "akademik-kurikulum-obe",
+            "label": "Obe",
+            "href": "/akademik/kurikulum/obe"
+          },
+          {
+            "id": "akademik-kurikulum-referensi",
+            "label": "Referensi",
+            "href": "/akademik/kurikulum/referensi"
+          },
+          {
+            "id": "akademik-kurikulum-rps",
+            "label": "Rps",
+            "href": "/akademik/kurikulum/rps"
+          }
+        ]
+      },
+      {
+        "id": "akademik-nilai",
+        "label": "Nilai",
+        "children": [
+          {
+            "id": "akademik-nilai-dashboard",
+            "label": "Analytic",
+            "href": "/akademik/nilai/dashboard"
+          },
+          {
+            "id": "akademik-nilai-entry-nilai-kelas",
+            "label": "Entry Nilai Kelas",
+            "href": "/akademik/nilai/entry-nilai-kelas"
+          },
+          {
+            "id": "akademik-nilai-hasil-studi",
+            "label": "Hasil Studi",
+            "href": "/akademik/nilai/hasil-studi"
+          },
+          {
+            "id": "akademik-nilai-konversi",
+            "label": "Konversi",
+            "href": "/akademik/nilai/konversi"
+          },
+          {
+            "id": "akademik-nilai-resume-ipk",
+            "label": "Resume Ipk",
+            "href": "/akademik/nilai/resume-ipk"
+          },
+          {
+            "id": "akademik-nilai-transkrip",
+            "label": "Transkrip",
+            "href": "/akademik/nilai/transkrip"
+          }
+        ]
+      },
+      {
+        "id": "akademik-pengaturan",
+        "label": "Pengaturan",
+        "children": [
+          {
+            "id": "akademik-pengaturan-dosen",
+            "label": "Dosen",
+            "href": "/akademik/pengaturan/dosen"
+          },
+          {
+            "id": "akademik-pengaturan-perkuliahan",
+            "label": "Perkuliahan",
+            "href": "/akademik/pengaturan/perkuliahan"
+          },
+          {
+            "id": "akademik-pengaturan-referensi",
+            "label": "Referensi",
+            "href": "/akademik/pengaturan/referensi"
+          }
+        ]
+      },
+      {
+        "id": "akademik-perwalian",
+        "label": "Perwalian",
+        "children": [
+          {
+            "id": "akademik-perwalian-assignment",
+            "label": "Assignment",
+            "href": "/akademik/perwalian/assignment"
+          },
+          {
+            "id": "akademik-perwalian-dosen",
+            "label": "Dosen",
+            "href": "/akademik/perwalian/dosen"
+          }
+        ]
+      },
+      {
+        "id": "akademik-studi-mahasiswa",
+        "label": "Studi Mahasiswa",
+        "children": [
+          {
+            "id": "akademik-studi-mahasiswa-klasifikasi",
+            "label": "Klasifikasi",
+            "href": "/akademik/studi-mahasiswa/klasifikasi"
+          },
+          {
+            "id": "akademik-studi-mahasiswa-kontrak-studi",
+            "label": "Kontrak Studi",
+            "href": "/akademik/studi-mahasiswa/kontrak-studi"
+          },
+          {
+            "id": "akademik-studi-mahasiswa-monitoring-studi",
+            "label": "Monitoring Studi",
+            "href": "/akademik/studi-mahasiswa/monitoring-studi"
+          },
+          {
+            "id": "akademik-studi-mahasiswa-resume",
+            "label": "Resume",
+            "href": "/akademik/studi-mahasiswa/resume"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chat",
+    "label": "Chat",
+    "children": [
+      {
+        "id": "chat-forum",
+        "label": "Forum",
+        "href": "/chat/forum"
+      },
+      {
+        "id": "chat-pmb",
+        "label": "Pmb",
+        "href": "/chat/pmb"
+      },
+      {
+        "id": "chat-private",
+        "label": "Private",
+        "href": "/chat/private"
+      }
+    ]
+  },
+  {
+    "id": "feeder",
+    "label": "Feeder",
+    "children": [
+      {
+        "id": "feeder-migrasi-data",
+        "label": "Migrasi Data",
+        "href": "/feeder/migrasi-data"
+      },
+      {
+        "id": "feeder-configuration",
+        "label": "Konfigurasi",
+        "href": "/feeder/configuration"
+      }
+    ]
+  },
+  {
+    "id": "hr",
+    "label": "Hr",
+    "children": [
+      {
+        "id": "hr-payroll",
+        "label": "HR & Payroll",
+        "icon": "pi pi-users",
+        "children": [
+          {
+            "id": "hr-payroll-ringkasan",
+            "label": "Ringkasan",
+            "children": [
+              { "id": "hr-payroll-dashboard", "label": "Command Center", "href": "/hr/payroll", "icon": "pi pi-chart-pie", "permission": "hr.payroll.dashboard" }
+            ]
+          },
+          {
+            "id": "hr-payroll-sdm-kompensasi",
+            "label": "SDM & Kompensasi",
+            "children": [
+              { "id": "hr-payroll-kepegawaian", "label": "Kontrak Pegawai", "href": "/hr/payroll/kepegawaian", "icon": "pi pi-id-card", "permission": "hr.payroll.employment_readiness" },
+              { "id": "hr-payroll-kompensasi", "label": "Komponen & Tarif", "href": "/hr/payroll/kompensasi", "icon": "pi pi-sliders-h", "permission": "hr.payroll.components.index" },
+              { "id": "hr-payroll-honor", "label": "Honor Mengajar", "href": "/hr/payroll/input/honor", "icon": "pi pi-book", "permission": "hr.payroll.teaching_summary" },
+              { "id": "hr-payroll-input-variabel", "label": "Variabel Staf", "href": "/hr/payroll/input/variabel", "icon": "pi pi-clock", "permission": "hr.payroll.variable_inputs.index" }
+            ]
+          },
+          {
+            "id": "hr-payroll-operasional",
+            "label": "Operasional Payroll",
+            "children": [
+              { "id": "hr-payroll-proses", "label": "Periode & Proses", "href": "/hr/payroll/proses", "icon": "pi pi-calculator", "permission": "hr.payroll.reports.runs" },
+              { "id": "hr-payroll-approval", "label": "Approval", "href": "/hr/payroll/approval", "icon": "pi pi-verified", "permission": "hr.payroll.approvals.index" },
+              { "id": "hr-payroll-exception", "label": "Exception & Audit", "href": "/hr/payroll/exception", "icon": "pi pi-exclamation-triangle", "permission": "hr.payroll.exceptions.index" }
+            ]
+          },
+          {
+            "id": "hr-payroll-keuangan",
+            "label": "Keuangan",
+            "children": [
+              { "id": "hr-payroll-akuntansi", "label": "Jurnal Payroll", "href": "/hr/payroll/akuntansi", "icon": "pi pi-bookmark", "permission": "hr.payroll.journal_batches.index" },
+              { "id": "hr-payroll-pembayaran", "label": "Pembayaran", "href": "/hr/payroll/pembayaran", "icon": "pi pi-wallet", "permission": "hr.payroll.payment_batches.index" },
+              { "id": "hr-payroll-slip", "label": "Slip Gaji", "href": "/hr/payroll/slip-gaji", "icon": "pi pi-file", "permission": "hr.payroll.payslips.index" }
+            ]
+          },
+          {
+            "id": "hr-payroll-kontrol",
+            "label": "Kontrol",
+            "children": [
+              { "id": "hr-payroll-laporan", "label": "Laporan & Analitik", "href": "/hr/payroll/laporan", "icon": "pi pi-chart-line", "permission": "hr.payroll.trends.monthly" },
+              { "id": "hr-payroll-pengaturan", "label": "Pengaturan Payroll", "href": "/hr/payroll/pengaturan", "icon": "pi pi-cog", "permission": "hr.payroll.ledger_accounts.index" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hr-pengaturan",
+        "label": "Pengaturan",
+        "children": [
+          {
+            "id": "hr-pengaturan-master-data",
+            "label": "Master Data",
+            "href": "/hr/pengaturan/master-data"
+          }
+        ]
+      },
+      {
+        "id": "hr-sdm",
+        "label": "Sdm",
+        "children": [
+          {
+            "id": "hr-sdm-alumni",
+            "label": "Alumni",
+            "href": "/hr/sdm/alumni"
+          },
+          {
+            "id": "hr-sdm-dosen",
+            "label": "Dosen",
+            "href": "/hr/sdm/dosen"
+          },
+          {
+            "id": "hr-sdm-staff",
+            "label": "Staff",
+            "href": "/hr/sdm/staff"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "identitas",
+    "label": "Identitas",
+    "children": [
+      {
+        "id": "identitas-fakultas-dan-prodi",
+        "label": "Fakultas Dan Prodi",
+        "href": "/identitas/fakultas-dan-prodi"
+      },
+      {
+        "id": "identitas-kampus",
+        "label": "Kampus",
+        "href": "/identitas/kampus"
+      },
+      {
+        "id": "identitas-unit-kerja",
+        "label": "Unit Kerja",
+        "href": "/identitas/unit-kerja"
+      }
+    ]
+  },
+  {
+    "id": "keuangan",
+    "label": "Keuangan",
+    "children": [
+      {
+        "id": "keuangan-beasiswa",
+        "label": "Beasiswa",
+        "children": [
+          {
+            "id": "keuangan-beasiswa-penerima",
+            "label": "Penerima",
+            "href": "/keuangan/beasiswa/penerima"
+          },
+          {
+            "id": "keuangan-beasiswa-pengaturan",
+            "label": "Pengaturan",
+            "href": "/keuangan/beasiswa/pengaturan"
+          },
+          {
+            "id": "keuangan-beasiswa-report",
+            "label": "Report",
+            "href": "/keuangan/beasiswa/report"
+          }
+        ]
+      },
+      {
+        "id": "keuangan-connector",
+        "label": "Connector",
+        "href": "/keuangan/connector"
+      },
+      {
+        "id": "keuangan-dashboard",
+        "label": "Analytic",
+        "href": "/keuangan/dashboard"
+      },
+      {
+        "id": "keuangan-laporan",
+        "label": "Laporan",
+        "children": [
+          {
+            "id": "keuangan-laporan-flag-kartu",
+            "label": "Flag Kartu",
+            "href": "/keuangan/laporan/flag-kartu"
+          },
+          {
+            "id": "keuangan-laporan-piutang-mahasiswa",
+            "label": "Piutang Mahasiswa",
+            "href": "/keuangan/laporan/piutang-mahasiswa"
+          }
+        ]
+      },
+      {
+        "id": "keuangan-pengaturan",
+        "label": "Pengaturan",
+        "href": "/keuangan/pengaturan"
+      },
+      {
+        "id": "keuangan-tagihan",
+        "label": "Tagihan",
+        "children": [
+          {
+            "id": "keuangan-tagihan-akun-mahasiswa",
+            "label": "Akun Mahasiswa",
+            "href": "/keuangan/tagihan/akun-mahasiswa"
+          },
+          {
+            "id": "keuangan-tagihan-biaya-perkuliahan",
+            "label": "Biaya Perkuliahan",
+            "href": "/keuangan/tagihan/biaya-perkuliahan"
+          },
+          {
+            "id": "keuangan-tagihan-persyaratan-biaya",
+            "label": "Persyaratan Biaya",
+            "href": "/keuangan/tagihan/persyaratan-biaya"
+          },
+          {
+            "id": "keuangan-tagihan-template-biaya",
+            "label": "Template Biaya",
+            "href": "/keuangan/tagihan/template-biaya"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mahasiswa",
+    "label": "Mahasiswa",
+    "children": [
+      {
+        "id": "mahasiswa-profil",
+        "label": "Profil",
+        "href": "/mahasiswa/profil"
+      }
+    ]
+  },
+  {
+    "id": "master-data",
+    "label": "Master Data",
+    "children": [
+      {
+        "id": "master-data-akademik",
+        "label": "Akademik",
+        "href": "/master-data/akademik"
+      },
+      {
+        "id": "master-data-pmb",
+        "label": "Pmb",
+        "href": "/master-data/pmb"
+      },
+      {
+        "id": "master-data-status",
+        "label": "Status",
+        "href": "/master-data/status"
+      },
+      {
+        "id": "master-data-umum",
+        "label": "Umum",
+        "href": "/master-data/umum"
+      },
+      {
+        "id": "master-data-wilayah",
+        "label": "Wilayah",
+        "href": "/master-data/wilayah"
+      }
+    ]
+  },
+  {
+    "id": "pmb",
+    "label": "Pmb",
+    "children": [
+      {
+        "id": "pmb-penerimaan-siswa",
+        "label": "Penerimaan Siswa",
+        "children": [
+          {
+            "id": "pmb-penerimaan-siswa-calon",
+            "label": "Calon",
+            "href": "/pmb/penerimaan-siswa/calon"
+          }
+        ]
+      },
+      {
+        "id": "pmb-portal",
+        "label": "Portal",
+        "children": [
+          {
+            "id": "pmb-portal-jalur-prodi",
+            "label": "Jalur Prodi",
+            "href": "/pmb/portal/jalur-prodi"
+          },
+          {
+            "id": "pmb-portal-pages",
+            "label": "Pages",
+            "href": "/pmb/portal/pages"
+          },
+          {
+            "id": "pmb-portal-slider",
+            "label": "Slider",
+            "href": "/pmb/portal/slider"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "survey",
+    "label": "Survey",
+    "icon": "pi pi-chart-bar",
+    "permission": "survey.instruments.index",
+    "children": [
+      { "id": "survey-dashboard", "label": "Ringkasan", "href": "/survey", "icon": "pi pi-home", "permission": "survey.analytics.campaign_summary" },
+      { "id": "survey-instrumen", "label": "Perancangan Instrumen", "href": "/survey/instrumen", "icon": "pi pi-file-edit", "permission": "survey.instruments.index" },
+      { "id": "survey-campaign", "label": "Distribusi Survey", "href": "/survey/campaign", "icon": "pi pi-send", "permission": "survey.campaigns.index" },
+      { "id": "survey-respons", "label": "Monitoring Respons", "href": "/survey/respons", "icon": "pi pi-inbox", "permission": "survey.responses.index" },
+      { "id": "survey-analitik", "label": "Analitik Capaian", "href": "/survey/analitik", "icon": "pi pi-chart-line", "permission": "survey.analytics.campaign_summary" }
+    ]
+  },
+  {
+    "id": "system",
+    "label": "System",
+    "children": [
+      {
+        "id": "system-authorization",
+        "label": "Authorization",
+        "href": "/system/authorization"
+      },
+      {
+        "id": "system-users",
+        "label": "Users",
+        "href": "/system/users"
+      },
+      {
+        "id": "system-roles",
+        "label": "Roles",
+        "href": "/system/roles"
+      },
+      {
+        "id": "system-permissions",
+        "label": "Permissions",
+        "href": "/system/permissions"
+      },
+      {
+        "id": "system-routes",
+        "label": "API Routes",
+        "href": "/system/routes"
+      },
+      {
+        "id": "system-menu",
+        "label": "Workspace Menu",
+        "href": "/system/menu"
+      },
+      {
+        "id": "system-configuration",
+        "label": "Configuration",
+        "href": "/system/configuration"
+      }
+    ]
+  },
+  {
+    "id": "test",
+    "label": "Test",
+    "href": "/test"
+  }
+]

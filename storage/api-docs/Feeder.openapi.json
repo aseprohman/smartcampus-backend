@@ -1,0 +1,1199 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Superapps Kampus API - Feeder",
+        "version": "1.0.0",
+        "description": "Generated OpenAPI documentation for Superapps Kampus modular backend."
+    },
+    "servers": [
+        {
+            "url": "http://localhost",
+            "description": "local"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Feeder",
+            "description": "Feeder module endpoints"
+        }
+    ],
+    "paths": {
+        "/api/feeder/configuration": {
+            "get": {
+                "tags": [
+                    "Feeder"
+                ],
+                "operationId": "Feeder_get_api_feeder_configuration_show",
+                "summary": "Show",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Feeder\\Presentation\\Http\\Controllers\\FeederConfigurationController",
+                "x-action": "show",
+                "x-route-name": "feeder.configuration.show",
+                "x-permission": "feeder.sync.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Feeder"
+                ],
+                "operationId": "Feeder_put_api_feeder_configuration_update",
+                "summary": "Update",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Feeder\\Presentation\\Http\\Controllers\\FeederConfigurationController",
+                "x-action": "update",
+                "x-route-name": "feeder.configuration.update",
+                "x-permission": "feeder.sync.execute",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateFeederConfigurationRequest"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/feeder/configuration/services": {
+            "get": {
+                "tags": [
+                    "Feeder"
+                ],
+                "operationId": "Feeder_get_api_feeder_configuration_services_services",
+                "summary": "Services",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Feeder\\Presentation\\Http\\Controllers\\FeederConfigurationController",
+                "x-action": "services",
+                "x-route-name": "feeder.configuration.services.index",
+                "x-permission": "feeder.sync.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/feeder/configuration/services/{serviceName}/test": {
+            "post": {
+                "tags": [
+                    "Feeder"
+                ],
+                "operationId": "Feeder_post_api_feeder_configuration_services_serviceName_test_test",
+                "summary": "Test",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "serviceName",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Feeder\\Presentation\\Http\\Controllers\\FeederConfigurationController",
+                "x-action": "test",
+                "x-route-name": "feeder.configuration.services.test",
+                "x-permission": "feeder.sync.execute",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/feeder/sync-runs": {
+            "get": {
+                "tags": [
+                    "Feeder"
+                ],
+                "operationId": "Feeder_get_api_feeder_sync_runs_index",
+                "summary": "Index",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Feeder\\Presentation\\Http\\Controllers\\FeederSyncController",
+                "x-action": "index",
+                "x-route-name": "feeder.sync-runs.index",
+                "x-permission": "feeder.sync.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Feeder"
+                ],
+                "operationId": "Feeder_post_api_feeder_sync_runs_store",
+                "summary": "Store",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Feeder\\Presentation\\Http\\Controllers\\FeederSyncController",
+                "x-action": "store",
+                "x-route-name": "feeder.sync-runs.store",
+                "x-permission": "feeder.sync.execute",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateFeederSyncRunRequest"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/feeder/sync-runs/{runId}": {
+            "get": {
+                "tags": [
+                    "Feeder"
+                ],
+                "operationId": "Feeder_get_api_feeder_sync_runs_runId_show",
+                "summary": "Show",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "runId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Feeder\\Presentation\\Http\\Controllers\\FeederSyncController",
+                "x-action": "show",
+                "x-route-name": "feeder.sync-runs.show",
+                "x-permission": "feeder.sync.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/feeder/sync-runs/{runId}/items/{itemId}/apply": {
+            "post": {
+                "tags": [
+                    "Feeder"
+                ],
+                "operationId": "Feeder_post_api_feeder_sync_runs_runId_items_itemId_apply_apply",
+                "summary": "Apply",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "runId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "itemId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Feeder\\Presentation\\Http\\Controllers\\FeederSyncController",
+                "x-action": "apply",
+                "x-route-name": "feeder.sync-runs.items.apply",
+                "x-permission": "feeder.sync.apply",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/feeder/sync-runs/{runId}/items/{itemId}/errors": {
+            "get": {
+                "tags": [
+                    "Feeder"
+                ],
+                "operationId": "Feeder_get_api_feeder_sync_runs_runId_items_itemId_errors_errors",
+                "summary": "Errors",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "runId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "itemId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Feeder\\Presentation\\Http\\Controllers\\FeederSyncController",
+                "x-action": "errors",
+                "x-route-name": "feeder.sync-runs.items.errors",
+                "x-permission": "feeder.sync.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/feeder/sync-runs/{runId}/items/{itemId}/retry": {
+            "post": {
+                "tags": [
+                    "Feeder"
+                ],
+                "operationId": "Feeder_post_api_feeder_sync_runs_runId_items_itemId_retry_retry",
+                "summary": "Retry",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "runId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "itemId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Feeder\\Presentation\\Http\\Controllers\\FeederSyncController",
+                "x-action": "retry",
+                "x-route-name": "feeder.sync-runs.items.retry",
+                "x-permission": "feeder.sync.execute",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/feeder/sync-services": {
+            "get": {
+                "tags": [
+                    "Feeder"
+                ],
+                "operationId": "Feeder_get_api_feeder_sync_services_services",
+                "summary": "Services",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\Feeder\\Presentation\\Http\\Controllers\\FeederSyncController",
+                "x-action": "services",
+                "x-route-name": "feeder.sync-services.index",
+                "x-permission": "feeder.sync.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "CreateFeederSyncRunRequest": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "ref",
+                            "trx"
+                        ],
+                        "type": "string",
+                        "x-laravel-rules": [
+                            "required",
+                            "in:\"ref\",\"trx\""
+                        ],
+                        "example": "type_value"
+                    },
+                    "source": {
+                        "enum": [
+                            "snapshot",
+                            "fresh"
+                        ],
+                        "type": "string",
+                        "x-laravel-rules": [
+                            "required",
+                            "in:\"snapshot\",\"fresh\""
+                        ],
+                        "example": "source_value"
+                    },
+                    "service_names": {
+                        "maxItems": 100,
+                        "type": "array",
+                        "items": {
+                            "x-laravel-distinct": true,
+                            "type": "string",
+                            "x-laravel-rules": [
+                                "required",
+                                "string",
+                                "regex:/^Get[A-Za-z0-9]+$/",
+                                "distinct"
+                            ],
+                            "example": "*_value"
+                        },
+                        "x-laravel-rules": [
+                            "sometimes",
+                            "array",
+                            "max:100"
+                        ],
+                        "example": []
+                    },
+                    "tahun_start": {
+                        "x-laravel-conditional-required": [
+                            {
+                                "rule": "required_if",
+                                "payload": "type,trx"
+                            }
+                        ],
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "x-laravel-rules": [
+                            "required_if:type,trx",
+                            "nullable",
+                            "integer",
+                            "between:1900,9999"
+                        ],
+                        "example": 1
+                    },
+                    "tahun_end": {
+                        "x-laravel-conditional-required": [
+                            {
+                                "rule": "required_if",
+                                "payload": "type,trx"
+                            }
+                        ],
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "x-laravel-rules": [
+                            "required_if:type,trx",
+                            "nullable",
+                            "integer",
+                            "between:1900,9999",
+                            "gte:tahun_start"
+                        ],
+                        "example": 1
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\Feeder\\Presentation\\Http\\Requests\\CreateFeederSyncRunRequest",
+                "required": [
+                    "type",
+                    "source"
+                ]
+            },
+            "FeederSyncActionRequest": {
+                "type": "object",
+                "properties": [],
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\Feeder\\Presentation\\Http\\Requests\\FeederSyncActionRequest"
+            },
+            "UpdateFeederConfigurationRequest": {
+                "type": "object",
+                "properties": {
+                    "feeder_url": {
+                        "maxLength": 2048,
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uri",
+                        "x-laravel-rules": [
+                            "sometimes",
+                            "nullable",
+                            "url:http,https",
+                            "max:2048"
+                        ],
+                        "example": "feeder_url_value"
+                    },
+                    "feeder_username": {
+                        "maxLength": 512,
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "x-laravel-rules": [
+                            "sometimes",
+                            "nullable",
+                            "string",
+                            "max:512"
+                        ],
+                        "example": "feeder_username_value"
+                    },
+                    "feeder_password": {
+                        "maxLength": 2048,
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "x-laravel-rules": [
+                            "sometimes",
+                            "nullable",
+                            "string",
+                            "max:2048"
+                        ],
+                        "example": "********"
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\Feeder\\Presentation\\Http\\Requests\\UpdateFeederConfigurationRequest"
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT/OAuth2 access token"
+            },
+            "oauth2": {
+                "type": "oauth2",
+                "flows": {
+                    "authorizationCode": {
+                        "authorizationUrl": "/api/iam/oauth/authorize",
+                        "tokenUrl": "/api/iam/oauth/token",
+                        "scopes": {}
+                    },
+                    "password": {
+                        "tokenUrl": "/api/iam/oauth/token",
+                        "scopes": {}
+                    }
+                }
+            }
+        },
+        "responses": {
+            "Unauthenticated": {
+                "description": "Unauthenticated.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "example": "Unauthenticated."
+                                },
+                                "code": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "example": "UNAUTHENTICATED"
+                                },
+                                "errors": {
+                                    "type": [
+                                        "object",
+                                        "array"
+                                    ]
+                                },
+                                "meta": {
+                                    "type": "object",
+                                    "properties": {
+                                        "correlation_id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": true
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message",
+                                "errors",
+                                "meta"
+                            ]
+                        }
+                    }
+                }
+            },
+            "Forbidden": {
+                "description": "Forbidden.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "example": "You do not have permission."
+                                },
+                                "code": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "example": "PERMISSION_DENIED"
+                                },
+                                "errors": {
+                                    "type": [
+                                        "object",
+                                        "array"
+                                    ]
+                                },
+                                "meta": {
+                                    "type": "object",
+                                    "properties": {
+                                        "correlation_id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": true
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message",
+                                "errors",
+                                "meta"
+                            ]
+                        }
+                    }
+                }
+            },
+            "ValidationError": {
+                "description": "Validation failed.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "example": "Validation failed."
+                                },
+                                "code": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "example": "VALIDATION_ERROR"
+                                },
+                                "errors": {
+                                    "type": [
+                                        "object",
+                                        "array"
+                                    ]
+                                },
+                                "meta": {
+                                    "type": "object",
+                                    "properties": {
+                                        "correlation_id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": true
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message",
+                                "errors",
+                                "meta"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,641 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Superapps Kampus API - DMS",
+        "version": "1.0.0",
+        "description": "Generated OpenAPI documentation for Superapps Kampus modular backend."
+    },
+    "servers": [
+        {
+            "url": "http://localhost",
+            "description": "local"
+        }
+    ],
+    "tags": [
+        {
+            "name": "DMS",
+            "description": "DMS module endpoints"
+        }
+    ],
+    "paths": {
+        "/api/dms/documents": {
+            "post": {
+                "tags": [
+                    "DMS"
+                ],
+                "operationId": "DMS_post_api_dms_documents_store",
+                "summary": "Store",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Resource created successfully."
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\DMS\\Presentation\\Http\\Controllers\\DMSWorkspaceController",
+                "x-action": "store",
+                "x-route-name": "dms.documents.store",
+                "x-permission": "dms.documents.store",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UploadDMSDocumentRequest"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/dms/documents/{fileId}/parse-status": {
+            "get": {
+                "tags": [
+                    "DMS"
+                ],
+                "operationId": "DMS_get_api_dms_documents_fileId_parse_status_status",
+                "summary": "Status",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [
+                    {
+                        "name": "fileId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\DMS\\Presentation\\Http\\Controllers\\DMSWorkspaceController",
+                "x-action": "status",
+                "x-route-name": "dms.documents.parse-status",
+                "x-permission": "dms.documents.status",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/dms/file-categories": {
+            "get": {
+                "tags": [
+                    "DMS"
+                ],
+                "operationId": "DMS_get_api_dms_file_categories_categories",
+                "summary": "Categories",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\DMS\\Presentation\\Http\\Controllers\\DMSWorkspaceController",
+                "x-action": "categories",
+                "x-route-name": "dms.file-categories.index",
+                "x-permission": "dms.workspace.view",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/dms/jobs": {
+            "get": {
+                "tags": [
+                    "DMS"
+                ],
+                "operationId": "DMS_get_api_dms_jobs_jobs",
+                "summary": "Jobs",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\DMS\\Presentation\\Http\\Controllers\\DMSWorkspaceController",
+                "x-action": "jobs",
+                "x-route-name": "dms.jobs.index",
+                "x-permission": "dms.documents.status",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/dms/similarity-search": {
+            "post": {
+                "tags": [
+                    "DMS"
+                ],
+                "operationId": "DMS_post_api_dms_similarity_search_search",
+                "summary": "Search",
+                "description": "Generated from real Laravel route/controller signature.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "correlation_id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "x-controller": "App\\Modules\\DMS\\Presentation\\Http\\Controllers\\DMSWorkspaceController",
+                "x-action": "search",
+                "x-route-name": "dms.similarity-search.store",
+                "x-permission": "dms.similarity.search",
+                "x-generated-from": "superapps-openapi-generator",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SearchDMSDocumentRequest"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "SearchDMSDocumentRequest": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "minLength": 3,
+                        "maxLength": 2000,
+                        "type": "string",
+                        "x-laravel-rules": [
+                            "required",
+                            "string",
+                            "min:3",
+                            "max:2000"
+                        ],
+                        "example": "text_value"
+                    },
+                    "limit": {
+                        "minimum": 1,
+                        "maximum": 10,
+                        "type": "integer",
+                        "x-laravel-rules": [
+                            "sometimes",
+                            "integer",
+                            "min:1",
+                            "max:10"
+                        ],
+                        "example": 1
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\DMS\\Presentation\\Http\\Requests\\SearchDMSDocumentRequest",
+                "required": [
+                    "text"
+                ]
+            },
+            "UploadDMSDocumentRequest": {
+                "type": "object",
+                "properties": {
+                    "id_file_category": {
+                        "x-laravel-exists": {
+                            "table": "file_category",
+                            "column": "id"
+                        },
+                        "type": "integer",
+                        "x-laravel-rules": [
+                            "required",
+                            "integer",
+                            "exists:file_category,id"
+                        ],
+                        "example": 1
+                    },
+                    "file": {
+                        "maxLength": 51200,
+                        "type": "string",
+                        "format": "binary",
+                        "x-laravel-rules": [
+                            "required",
+                            "file",
+                            "max:51200",
+                            "mimes:pdf,doc,docx,ppt,pptx,xls,xlsx,txt,md"
+                        ]
+                    }
+                },
+                "additionalProperties": false,
+                "x-source-request": "App\\Modules\\DMS\\Presentation\\Http\\Requests\\UploadDMSDocumentRequest",
+                "required": [
+                    "id_file_category",
+                    "file"
+                ]
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT/OAuth2 access token"
+            },
+            "oauth2": {
+                "type": "oauth2",
+                "flows": {
+                    "authorizationCode": {
+                        "authorizationUrl": "/api/iam/oauth/authorize",
+                        "tokenUrl": "/api/iam/oauth/token",
+                        "scopes": {}
+                    },
+                    "password": {
+                        "tokenUrl": "/api/iam/oauth/token",
+                        "scopes": {}
+                    }
+                }
+            }
+        },
+        "responses": {
+            "Unauthenticated": {
+                "description": "Unauthenticated.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "example": "Unauthenticated."
+                                },
+                                "code": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "example": "UNAUTHENTICATED"
+                                },
+                                "errors": {
+                                    "type": [
+                                        "object",
+                                        "array"
+                                    ]
+                                },
+                                "meta": {
+                                    "type": "object",
+                                    "properties": {
+                                        "correlation_id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": true
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message",
+                                "errors",
+                                "meta"
+                            ]
+                        }
+                    }
+                }
+            },
+            "Forbidden": {
+                "description": "Forbidden.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "example": "You do not have permission."
+                                },
+                                "code": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "example": "PERMISSION_DENIED"
+                                },
+                                "errors": {
+                                    "type": [
+                                        "object",
+                                        "array"
+                                    ]
+                                },
+                                "meta": {
+                                    "type": "object",
+                                    "properties": {
+                                        "correlation_id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": true
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message",
+                                "errors",
+                                "meta"
+                            ]
+                        }
+                    }
+                }
+            },
+            "ValidationError": {
+                "description": "Validation failed.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "success": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "example": "Validation failed."
+                                },
+                                "code": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "example": "VALIDATION_ERROR"
+                                },
+                                "errors": {
+                                    "type": [
+                                        "object",
+                                        "array"
+                                    ]
+                                },
+                                "meta": {
+                                    "type": "object",
+                                    "properties": {
+                                        "correlation_id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "additionalProperties": true
+                                }
+                            },
+                            "required": [
+                                "success",
+                                "message",
+                                "errors",
+                                "meta"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

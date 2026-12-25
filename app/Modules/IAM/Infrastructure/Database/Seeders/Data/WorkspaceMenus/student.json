@@ -1,0 +1,43 @@
+[
+  { "id": "dashboard", "label": "Dashboard", "href": "/dashboard", "icon": "pi pi-home", "permission": "mahasiswa.me.dashboard.show" },
+  {
+    "id": "akademik", "label": "Akademik", "icon": "pi pi-book",
+    "children": [
+      {
+        "id": "akademik-jadwal", "label": "Jadwal", "href": "/akademik/jadwal", "icon": "pi pi-calendar-clock", "permission": "mahasiswa.me.schedule.index",
+        "children": [
+          { "id": "akademik-jadwal-kelas", "label": "Kelas", "href": "/akademik/jadwal/kelas", "icon": "pi pi-users", "permission": "mahasiswa.me.schedule.index" },
+          { "id": "akademik-jadwal-uts", "label": "Jadwal UTS", "href": "/akademik/jadwal/uts", "icon": "pi pi-calendar-times", "permission": "mahasiswa.me.schedule.midterms" },
+          { "id": "akademik-jadwal-uas", "label": "Jadwal UAS", "href": "/akademik/jadwal/uas", "icon": "pi pi-calendar-times", "permission": "mahasiswa.me.schedule.finals" }
+        ]
+      },
+      { "id": "akademik-kalender", "label": "Kalender Akademik", "href": "/akademik/kalender", "icon": "pi pi-calendar", "permission": "mahasiswa.me.calendar.index" },
+      {
+        "id": "akademik-nilai", "label": "Nilai", "icon": "pi pi-chart-line",
+        "children": [
+          { "id": "akademik-nilai-konversi", "label": "Konversi", "href": "/akademik/nilai/konversi", "icon": "pi pi-arrow-right-arrow-left", "permission": "mahasiswa.me.transfer_credits.index" },
+          { "id": "akademik-nilai-studi", "label": "Studi", "href": "/akademik/nilai/studi", "icon": "pi pi-chart-line", "permission": "mahasiswa.me.study_results.index" },
+          { "id": "akademik-nilai-transkrip", "label": "Transkrip", "href": "/akademik/nilai/transkrip", "icon": "pi pi-file", "permission": "mahasiswa.me.transcript.show" }
+        ]
+      },
+      { "id": "akademik-rencana-studi", "label": "Rencana Studi", "href": "/akademik/rencana-studi", "icon": "pi pi-clipboard", "permission": "mahasiswa.me.schedule.index" },
+      { "id": "akademik-aktivitas", "label": "Aktivitas Mahasiswa", "href": "/akademik/aktivitas", "icon": "pi pi-briefcase", "permission": "mahasiswa.me.activities.index" }
+    ]
+  },
+  {
+    "id": "keuangan", "label": "Keuangan", "icon": "pi pi-wallet", "permission": "mahasiswa.me.finance.show",
+    "children": [
+      { "id": "keuangan-beasiswa", "label": "Beasiswa", "href": "/keuangan/beasiswa", "icon": "pi pi-gift", "permission": "mahasiswa.me.finance.show" },
+      { "id": "keuangan-riwayat-pembayaran", "label": "Riwayat Pembayaran", "href": "/keuangan/riwayat-pembayaran", "icon": "pi pi-history", "permission": "mahasiswa.me.finance.show" },
+      {
+        "id": "keuangan-tagihan", "label": "Tagihan", "href": "/keuangan/tagihan", "icon": "pi pi-credit-card", "permission": "mahasiswa.me.finance.show",
+        "children": [
+          { "id": "keuangan-tagihan-pembayaran-biaya", "label": "Pembayaran Biaya", "href": "/keuangan/tagihan/pembayaran-biaya", "icon": "pi pi-money-bill", "permission": "mahasiswa.me.finance.payment.create" }
+        ]
+      }
+    ]
+  },
+  { "id": "survey-saya", "label": "Survey Saya", "href": "/survey", "icon": "pi pi-clipboard", "permission": "survey.my_surveys.index" },
+  { "id": "notifikasi", "label": "Notifikasi", "href": "/notifikasi", "icon": "pi pi-bell", "permission": "mahasiswa.me.notifications.index" },
+  { "id": "profil", "label": "Profil", "href": "/profil", "icon": "pi pi-id-card", "permission": "mahasiswa.me.profile.show" }
+]

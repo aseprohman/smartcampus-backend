@@ -1,0 +1,4 @@
+interface:
+  display_name: "Backend Builder"
+  short_description: "Generate and customize modular Laravel backends"
+  default_prompt: "Gunakan $backend-builder untuk mengerjakan task backend ini."
